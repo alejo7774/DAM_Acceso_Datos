@@ -50,7 +50,7 @@
         </div>
 
         <div id="navigation-controls" class="flex justify-between mt-8 mb-12">
-            <button id="btn-prev" onclick="changePage(-1)" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-2 px-6 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition">
+            <button id="btn-prev" onclick="changePage(-1)" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-2 px-6 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transit[...]
                 <i class="fas fa-arrow-left mr-2"></i>Anterior
             </button>
             <button id="btn-next" onclick="changePage(1)" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg shadow transition">
@@ -65,72 +65,72 @@
     <script>
         const allQuestions = [
             // BLOQUE 1: Persistencia (1-15)
-            { id: 1, text: "¿A qué se refiere el «desfase» o impedancia objeto-relacional del que habla el tema?", options: ["Al conjunto de dificultades técnicas que surgen al querer persistir objetos de negocio en una base de datos relacional, debido a que son paradigmas distintos.", "A un error temporal de conexión entre el cliente JDBC y el servidor de base de datos.", "A la falta de soporte de tipos numéricos en las bases de datos relacionales.", "A la imposibilidad de usar herencia en lenguajes de programación orientados a objetos."], correct: 0 },
-            { id: 2, text: "¿Cómo se define de forma sencilla una tabla o relación en una base de datos relacional, según la unidad?", options: ["Como una lista desordenada de registros sin estructura en columnas.", "Como un único fichero binario que contiene toda la base de datos.", "Como un conjunto de procedimientos almacenados que se ejecutan en el servidor.", "Como una colección de objetos del mismo tipo, organizados en filas o tuplas."], correct: 3 },
-            { id: 3, text: "¿Cuál de las siguientes afirmaciones describe mejor unos datos persistentes, según la unidad?", options: ["Son datos que se pierden cada vez que se cierra el programa, pero se pueden recalcular.", "Son datos que únicamente se transmiten por red entre dos aplicaciones.", "Son datos que solo residen en memoria RAM mientras el programa está en marcha.", "Son datos que se almacenan en memoria no volátil y siguen existiendo tras finalizar la ejecución de la aplicación."], correct: 3 },
-            { id: 4, text: "¿Cuál es el objetivo de utilizar un framework de mapeo objeto-relacional (ORM), según la unidad?", options: ["Encargarse de convertir de forma transparente entre objetos y registros relacionales, evitando que el programador tenga que escribir directamente JDBC y SQL.", "Prohibir el uso de bases de datos relacionales en aplicaciones orientadas a objetos.", "Generar automáticamente la interfaz gráfica de la aplicación a partir de las tablas.", "Reemplazar por completo al sistema gestor de base de datos (SGBD)."], correct: 0 },
-            { id: 5, text: "¿Qué característica se destaca en la unidad sobre los ficheros XML usados para almacenar datos?", options: ["Facilitan el intercambio de información entre sistemas y plataformas heterogéneas gracias a su formato estructurado.", "Sustituyen obligatoriamente a las bases de datos en cualquier aplicación moderna.", "Solo se pueden utilizar en sistemas operativos Windows.", "No son legibles por humanos, ya que están pensados únicamente para el procesador."], correct: 0 },
-            { id: 6, text: "¿Qué se destaca como una aportación de las bases de datos objeto-relacionales frente al modelo relacional clásico?", options: ["La posibilidad de definir tipos de datos más complejos (registros, conjuntos, listas, referencias, etc.) y procedimientos o funciones asociados que amplían la semántica de los datos.", "La imposibilidad de utilizar claves primarias en las tablas.", "La obligación de programar siempre en un único lenguaje y sin reutilizar librerías.", "La eliminación completa del esquema de base de datos, sustituyéndolo por ficheros XML planos."], correct: 0 },
-            { id: 7, text: "Aunque las bases de datos relacionales tienen un gran peso, el texto indica que los ficheros simples siguen utilizándose, entre otros motivos, para", options: ["sustituir a las copias de seguridad realizadas por el propio motor de base de datos.", "almacenar información sencilla como ficheros de configuración o de registro (logs).", "evitar tener que diseñar un esquema de base de datos relacional.", "guardar siempre las tablas principales de una aplicación empresarial."], correct: 1 },
-            { id: 8, text: "El texto insiste en que no existe una única técnica de acceso a datos que sea siempre la mejor. ¿Cuál es la razón principal?", options: ["Porque la elección de la técnica depende de las necesidades y características concretas de cada aplicación.", "Porque los ficheros de texto son siempre más eficientes que cualquier base de datos.", "Porque todas las técnicas de acceso a datos ofrecen exactamente las mismas prestaciones.", "Porque las bases de datos orientadas a objetos han sustituido totalmente a las relacionales."], correct: 0 },
-            { id: 9, text: "En el tema se explica que muchas aplicaciones se componentes de programa y datos. ¿A qué se refiere el término «acceso a datos» en ese contexto?", options: ["Al modo en que el sistema operativo gestiona la memoria RAM exclusivamente.", "Al diseño gráfico de las pantallas de la aplicación.", "Solo a la entrada de datos por teclado en tiempo real.", "A los mecanismos que permiten leer y escribir datos persistentes en dispositivos de almacenamiento."], correct: 3 },
-            { id: 10, text: "En relación con la persistencia de los datos, ¿cuál de las siguientes afirmaciones es correcta según la autoevaluación de la unidad?", options: ["La persistencia está relacionada con el hecho de que los datos sigan existiendo más allá de la ejecución de la aplicación.", "La persistencia implica que los datos no puedan modificarse nunca.", "La persistencia se define como la conversión de registros a objetos.", "La persistencia solo se da cuando los datos se guardan en memoria RAM."], correct: 0 },
-            { id: 11, text: "Entre las ventajas que se citan de las bases de datos frente a los ficheros planos, ¿cuál es correcta?", options: ["Permiten reducir la redundancia y la inconsistencia de los datos, centralizando su gestión.", "Eliminan por completo la necesidad de diseñar el modelo de datos.", "Sustituyen en la práctica cualquier uso de ficheros en todos los sistemas informáticos.", "Obligan a que todas las aplicaciones estén escritas en el mismo lenguaje de programación."], correct: 0 },
-            { id: 12, text: "La unidad enumera varias estrategias para conseguir que los datos persistan. ¿Cuál de las siguientes opciones NO se menciona como una de esas estrategias de acceso a datos?", options: ["Empleando bases de datos orientadas a objetos u objeto-relacionales.", "Utilizando bases de datos relacionales.", "Mediante ficheros.", "Usando hojas de cálculo ofimáticas como repositorio principal de la información."], correct: 3 },
-            { id: 13, text: "La unidad habla de la «capa de persistencia» de una aplicación. ¿Qué responsabilidad principal tiene dicha capa?", options: ["Controlar la comunicación por red entre clientes y servidores web.", "Gestionar exclusivamente la interfaz gráfica de usuario.", "Almacenar, recuperar, actualizar y eliminar el estado de los objetos que deben perdurar en un sistema gestor de datos.", "Encargarse solo de validar los datos introducidos por teclado."], correct: 2 },
-            { id: 14, text: "Según el material, ¿dwónde se almacenan habitualmente los datos persistentes de una aplicación?", options: ["En la impresora, mediante copias impresas de la información.", "En unidades de almacenamiento secundario como discos duros, discos ópticos u otros dispositivos similares.", "Exclusivamente en la memoria principal (RAM) del ordenador.", "Solo en la caché del procesador para acelerar el acceso."], correct: 1 },
-            { id: 15, text: "Según el material, ¿qué tipo de sistema de almacenamiento de información es probablemente el más extendido en la actualidad en aplicaciones empresariales?", options: ["Las bases de datos relacionales.", "Los repositorios exclusivamente en formato XML.", "Los ficheros planos de texto.", "Las bases de datos jerárquicas."], correct: 0 },
+            { id: 1, text: "¿A qué se refiere el «desfase» o impedancia objeto-relacional del que habla el tema?", options: ["Al conjunto de dificultades técnicas que surgen al querer persistir o[...]
+            { id: 2, text: "¿Cómo se define de forma sencilla una tabla o relación en una base de datos relacional, según la unidad?", options: ["Como una lista desordenada de registros sin estruc[...]
+            { id: 3, text: "¿Cuál de las siguientes afirmaciones describe mejor unos datos persistentes, según la unidad?", options: ["Son datos que se pierden cada vez que se cierra el programa, p[...]
+            { id: 4, text: "¿Cuál es el objetivo de utilizar un framework de mapeo objeto-relacional (ORM), según la unidad?", options: ["Encargarse de convertir de forma transparente entre objetos[...]
+            { id: 5, text: "¿Qué característica se destaca en la unidad sobre los ficheros XML usados para almacenar datos?", options: ["Facilitan el intercambio de información entre sistemas y pl[...]
+            { id: 6, text: "¿Qué se destaca como una aportación de las bases de datos objeto-relacionales frente al modelo relacional clásico?", options: ["La posibilidad de definir tipos de datos[...]
+            { id: 7, text: "Aunque las bases de datos relacionales tienen un gran peso, el texto indica que los ficheros simples siguen utilizándose, entre otros motivos, para", options: ["sustituir [...]
+            { id: 8, text: "El texto insiste en que no existe una única técnica de acceso a datos que sea siempre la mejor. ¿Cuál es la razón principal?", options: ["Porque la elección de la té[...]
+            { id: 9, text: "En el tema se explica que muchas aplicaciones se componentes de programa y datos. ¿A qué se refiere el término «acceso a datos» en ese contexto?", options: ["Al modo e[...]
+            { id: 10, text: "En relación con la persistencia de los datos, ¿cuál de las siguientes afirmaciones es correcta según la autoevaluación de la unidad?", options: ["La persistencia est�[...]
+            { id: 11, text: "Entre las ventajas que se citan de las bases de datos frente a los ficheros planos, ¿cuál es correcta?", options: ["Permiten reducir la redundancia y la inconsistencia d[...]
+            { id: 12, text: "La unidad enumera varias estrategias para conseguir que los datos persistan. ¿Cuál de las siguientes opciones NO se menciona como una de esas estrategias de acceso a dat[...]
+            { id: 13, text: "La unidad habla de la «capa de persistencia» de una aplicación. ¿Qué responsabilidad principal tiene dicha capa?", options: ["Controlar la comunicación por red entre[...]
+            { id: 14, text: "Según el material, ¿dwónde se almacenan habitualmente los datos persistentes de una aplicación?", options: ["En la impresora, mediante copias impresas de la informaci�[...]
+            { id: 15, text: "Según el material, ¿qué tipo de sistema de almacenamiento de información es probablemente el más extendido en la actualidad en aplicaciones empresariales?", options: [...]
 
             // BLOQUE 2: Ficheros (16-30)
-            { id: 16, text: "¿Cuál es la diferencia clave entre el acceso secuencial y el acceso aleatorio a un fichero, según se explica en el tema?", options: ["El acceso aleatorio obliga a cargar el fichero completo en memoria antes de utilizarlo.", "En el acceso secuencial los datos se leen en orden desde el principio hasta el final, mientras que en el acceso aleatorio se puede saltar a posiciones concretas del fichero.", "El acceso secuencial requiere siempre memoria RAM adicional y el aleatorio no.", "En el acceso secuencial solo se pueden leer ficheros de texto y en el acceso aleatorio solo ficheros binarios."], correct: 1 },
-            { id: 17, text: "¿Por qué se denominan «datos persistentes» a los que se almacenan en ficheros, según se explica en la introducción del tema?", options: ["Porque se borran automáticamente al apagar el ordenador.", "Porque únicamente se guardan en la caché del procesador.", "Porque permanecen más allá de la ejecución de la aplicación que los trata.", "Porque solo se guardan en memoria principal."], correct: 2 },
-            { id: 18, text: "¿Qué permiten comprobar métodos como isFile() e isDirectory() de la clase File?", options: ["Si la ruta representada por el objeto corresponde a un fichero o a un directorio existente.", "Si el fichero está vacío o contiene datos.", "Si el fichero está en formato de texto o binario.", "Si el fichero pertenece al usuario administrador del sistema."], correct: 0 },
-            { id: 19, text: "¿Qué representa realmente un objeto de la clase java.io.File según el material?", options: ["Siempre un fichero de texto existente en disco.", "Exclusivamente un directorio del sistema de ficheros, nunca un archivo.", "Una ruta o nombre de archivo/directorio y sus propiedades, pero no abre ni lee por sí mismo el contenido.", "Un flujo de bytes ya abierto listo para leer y escribir datos."], correct: 2 },
-            { id: 20, text: "Además del acceso secuencial y aleatorio, el tema menciona la «concatenación» o tuberías («pipes»). ¿Qué describe este concepto?", options: ["El cifrado automático de todos los datos que pasan por un canal de red.", "La compresión de un fichero en formato ZIP antes de guardarlo.", "La conexión entre programas que se ejecutan simultáneamente, de modo que la salida de uno se envía como entrada al otro a través de un «tubo».", "Un tipo especial de fichero binario reservado al sistema operativo."], correct: 2 },
-            { id: 21, text: "Cuando trabajamos con rutas en diferentes sistemas operativos, el resumen «Sistema de Ficheros» recomienda", options: ["escribir siempre las rutas con «\\», porque es el separador estándar en cualquier sistema.", "escribir siempre las rutas con «/», porque Java las convierte automáticamente.", "utilizar la constante File.separator para construir las rutas de forma independiente del sistema operativo.", "evitar el uso de la clase File y trabajar solo con strings literales."], correct: 2 },
-            { id: 22, text: "Dado un objeto de la clase File, ¿cuál de las siguientes operaciones se indica que puede realizarse directamente con sus métodos?", options: ["Serializar automáticamente cualquier objeto Java sin clases adicionales.", "Ejecutar sentencias SQL sobre una base de datos local.", "Renombrar el archivo con renameTo() o borrarlo con delete().", "Abrir un flujo de lectura/escritura con readLine() y write()."], correct: 2 },
-            { id: 23, text: "En el resumen «Sistema de ficheros» se clasifican los ficheros según el tipo de información que contienen. ¿Cuál de las siguientes opciones describe un fichero de texto?", options: ["Un fichero legible por humanos, como por ejemplo .txt, .csv, .json, .xml o .html.", "Un fichero que solo contiene código máquina y no puede abrirse con un editor.", "Un fichero que almacena exclusivamente imágenes o audio comprimido.", "Un fichero que no tiene ningún tipo de metadato asociado."], correct: 0 },
-            { id: 24, text: "En el tema se habla también del «path separator». ¿Cuál de estas afirmaciones es correcta?", options: ["Es un tipo especial de fichero que almacena varias rutas a la vez.", "Es el nombre que recibe el separador de miles en los tamaños de archivo.", "Es el carácter que separa directorios dentro de una ruta como «C:\\Carpeta\\Archivo.txt».", "Es el carácter usado para separar varias rutas en variables de entorno como PATH, accesible en Java mediante File.pathSeparator."], correct: 3 },
-            { id: 25, text: "En la unidad «Manejo de ficheros» se indica que las operaciones que constituyen un flujo de información del programa con el exterior se denominan", options: ["procesos de compilación.", "operaciones de Entrada/Salida (E/S).", "interrupciones de hardware.", "transacciones ACID."], correct: 1 },
-            { id: 26, text: "En relación con la clase RandomAccessFile, la autoevaluación indica que", options: ["al crear un objeto RandomAccessFile es obligatorio indicar el modo de acceso, por ejemplo «r» para lectura o «rw» para lectura y escritura.", "solo puede abrir ficheros si antes se crea un objeto java.nio.file.Path asociado.", "solo puede utilizarse para ficheros de texto plano.", "no es necesario indicar el modo de acceso porque siempre abre en lectura y escritura."], correct: 0 },
-            { id: 27, text: "La autoevaluación sobre clases con búfer indica que la idea principal de utilizar buffers en E/S es", options: ["reducir el número de accesos físicos a disco, agrupando lecturas y escrituras.", "aumentar el número de accesos físicos a disco para que el sistema sea más rápido.", "evitar por completo el uso de memoria intermedia en la aplicación.", "impedir que se puedan leer ficheros de gran tamaño."], correct: 0 },
-            { id: 28, text: "La clase java.nio.file.Files proporciona métodos estáticos que, según la unidad, permiten entre otras cosas", options: ["ejecutar sentencias SQL sobre una base de datos embebida.", "compilar automáticamente programas Java y generar bytecode.", "crear interfaces gráficas de usuario sin escribir código adicional.", "comprobar si un fichero existe y es legible, así como crear, borrar, copiar o mover archivos y directorios trabajando sobre objetos Path."], correct: 3 },
-            { id: 29, text: "Según el apartado comparativo java.io vs java.nio, ¿en qué situación resulta especialmente adecuado java.nio?", options: ["Cuando se necesitan manejar muchos canales (archivos o conexiones de red) abiertos, cada uno con pequeñas cantidades de datos.", "Cuando se programa en Java sin necesidad de entrada/salida.", "Cuando se quiere evitar el uso de buffers y canales en las operaciones de E/S.", "Cuando solo se trabaja con un único fichero grande en modo bloqueante."], correct: 0 },
-            { id: 30, text: "Sobre la interfaz java.nio.file.Path, ¿cuál de las siguientes afirmaciones es correcta según el tema?", options: ["Solo puede representar directorios existentes y siempre con ruta absoluta.", "Es exclusiva de sistemas Windows y no funciona en sistemas tipo Unix.", "Un objeto Path puede representar un archivo o un directorio, con ruta absoluta o relativa, y puede existir aunque el elemento real todavía no exista en disco.", "Solo se puede construir si el fichero ya existe físicamente en el sistema de ficheros."], correct: 2 },
+            { id: 16, text: "¿Cuál es la diferencia clave entre el acceso secuencial y el acceso aleatorio a un fichero, según se explica en el tema?", options: ["El acceso aleatorio obliga a carga[...]
+            { id: 17, text: "¿Por qué se denominan «datos persistentes» a los que se almacenan en ficheros, según se explica en la introducción del tema?", options: ["Porque se borran automátic[...]
+            { id: 18, text: "¿Qué permiten comprobar métodos como isFile() e isDirectory() de la clase File?", options: ["Si la ruta representada por el objeto corresponde a un fichero o a un direc[...]
+            { id: 19, text: "¿Qué representa realmente un objeto de la clase java.io.File según el material?", options: ["Siempre un fichero de texto existente en disco.", "Exclusivamente un direct[...]
+            { id: 20, text: "Además del acceso secuencial y aleatorio, el tema menciona la «concatenación» o tuberías («pipes»). ¿Qué describe este concepto?", options: ["El cifrado automáti[...]
+            { id: 21, text: "Cuando trabajamos con rutas en diferentes sistemas operativos, el resumen «Sistema de Ficheros» recomienda", options: ["escribir siempre las rutas con «\\», porque es [...]
+            { id: 22, text: "Dado un objeto de la clase File, ¿cuál de las siguientes operaciones se indica que puede realizarse directamente con sus métodos?", options: ["Serializar automáticamen[...]
+            { id: 23, text: "En el resumen «Sistema de ficheros» se clasifican los ficheros según el tipo de información que contienen. ¿Cuál de las siguientes opciones describe un fichero de te[...]
+            { id: 24, text: "En el tema se habla también del «path separator». ¿Cuál de estas afirmaciones es correcta?", options: ["Es un tipo especial de fichero que almacena varias rutas a la [...]
+            { id: 25, text: "En la unidad «Manejo de ficheros» se indica que las operaciones que constituyen un flujo de información del programa con el exterior se denominan", options: ["procesos [...]
+            { id: 26, text: "En relación con la clase RandomAccessFile, la autoevaluación indica que", options: ["al crear un objeto RandomAccessFile es obligatorio indicar el modo de acceso, por ej[...]
+            { id: 27, text: "La autoevaluación sobre clases con búfer indica que la idea principal de utilizar buffers en E/S es", options: ["reducir el número de accesos físicos a disco, agrupand[...]
+            { id: 28, text: "La clase java.nio.file.Files proporciona métodos estáticos que, según la unidad, permiten entre otras cosas", options: ["ejecutar sentencias SQL sobre una base de datos[...]
+            { id: 29, text: "Según el apartado comparativo java.io vs java.nio, ¿en qué situación resulta especialmente adecuado java.nio?", options: ["Cuando se necesitan manejar muchos canales ([...]
+            { id: 30, text: "Sobre la interfaz java.nio.file.Path, ¿cuál de las siguientes afirmaciones es correcta según el tema?", options: ["Solo puede representar directorios existentes y siemp[...]
 
             // BLOQUE 3: JPA (31-50)
             { id: 31, text: "¿Qué significa JPA?", options: ["Java Persistence API", "Java Programming Application", "Java Protocol Architecture", "Java Persistent Annotation"], correct: 0 },
-            { id: 32, text: "¿Cuál es el rol principal de Hibernate en una aplicación Java?", options: ["Gestionar la interfaz gráfica de usuario", "Implementar JPA y facilitar el mapeo objeto-relacional", "Compilar código Java a bytecode", "Gestionar la seguridad de la aplicación"], correct: 1 },
+            { id: 32, text: "¿Cuál es el rol principal de Hibernate en una aplicación Java?", options: ["Gestionar la interfaz gráfica de usuario", "Implementar JPA y facilitar el mapeo objeto-rel[...]
             { id: 33, text: "¿Qué anotación se utiliza para marcar una clase como entidad JPA?", options: ["@Table", "@Entity", "@Persistent", "@Model"], correct: 1 },
             { id: 34, text: "¿Qué anotación identifica la clave primaria de una entidad?", options: ["@PrimaryKey", "@Key", "@Id", "@Identity"], correct: 2 },
-            { id: 35, text: "¿Cuál es la estrategia de generación automática de ID que utiliza secuencias de base de datos?", options: ["GenerationType.AUTO", "GenerationType.IDENTITY", "GenerationType.SEQUENCE", "GenerationType.TABLE"], correct: 2 },
+            { id: 35, text: "¿Cuál es la estrategia de generación automática de ID que utiliza secuencias de base de datos?", options: ["GenerationType.AUTO", "GenerationType.IDENTITY", "Generatio[...]
             { id: 36, text: "¿Qué anotación se usa para especificar el nombre de la tabla en la base de datos?", options: ["@TableName", "@Table", "@DatabaseTable", "@Relation"], correct: 1 },
             { id: 37, text: "¿Qué anotación indica que un campo no debe ser persistido en la base de datos?", options: ["@NotPersistent", "@Ignore", "@Transient", "@Volatile"], correct: 2 },
             { id: 38, text: "¿Qué tipo de relación representa @OneToMany?", options: ["Uno a uno", "Muchos a muchos", "Uno a muchos", "Muchos a uno"], correct: 2 },
-            { id: 39, text: "¿Cuál es el propósito del atributo 'mappedBy' en las relaciones bidireccionales?", options: ["Definir la clave foránea", "Indicar el lado propietario de la relación", "Indicar el lado inverso de la relación", "Crear una tabla intermedia"], correct: 2 },
+            { id: 39, text: "¿Cuál es el propósito del atributo 'mappedBy' en las relaciones bidireccionales?", options: ["Definir la clave foránea", "Indicar el lado propietario de la relación",[...]
             { id: 40, text: "¿Qué anotación se utiliza para una relación muchos a muchos?", options: ["@ManyRelation", "@MultipleToMultiple", "@ManyToMany", "@MultiRelation"], correct: 2 },
             { id: 41, text: "¿Qué interfaz proporciona métodos para operaciones CRUD en JPA?", options: ["SessionFactory", "EntityManager", "PersistenceContext", "DataAccessObject"], correct: 1 },
             { id: 42, text: "¿Qué método de EntityManager se utiliza para hacer persistente una nueva entidad?", options: ["save()", "persist()", "insert()", "create()"], correct: 1 },
-            { id: 43, text: "¿Qué estrategia de carga (fetch) obtiene los datos relacionados inmediatamente?", options: ["FetchType.LAZY", "FetchType.EAGER", "FetchType.IMMEDIATE", "FetchType.DIRECT"], correct: 1 },
+            { id: 43, text: "¿Qué estrategia de carga (fetch) obtiene los datos relacionados inmediatamente?", options: ["FetchType.LAZY", "FetchType.EAGER", "FetchType.IMMEDIATE", "FetchType.DIRECT[...]
             { id: 44, text: "¿Qué anotación se usa para personalizar el mapeo de una columna?", options: ["@Field", "@Column", "@Attribute", "@Property"], correct: 1 },
-            { id: 45, text: "¿Qué es el contexto de persistencia en JPA?", options: ["Un archivo de configuración XML", "Un conjunto de entidades gestionadas por EntityManager", "Una base de datos específica", "Un patrón de diseño"], correct: 1 },
+            { id: 45, text: "¿Qué es el contexto de persistencia en JPA?", options: ["Un archivo de configuración XML", "Un conjunto de entidades gestionadas por EntityManager", "Una base de datos [...]
             { id: 46, text: "¿Qué lenguaje de consulta orientado a objetos utiliza JPA?", options: ["SQL", "HQL", "JPQL", "OQL"], correct: 2 },
-            { id: 47, text: "¿Qué anotación define una estrategia de cascada en las relaciones?", options: ["Se usa el atributo 'cascade' en las anotaciones de relación", "@Cascade", "@CascadeType", "@Propagate"], correct: 0 },
+            { id: 47, text: "¿Qué anotación define una estrategia de cascada en las relaciones?", options: ["Se usa el atributo 'cascade' en las anotaciones de relación", "@Cascade", "@CascadeType[...]
             { id: 48, text: "¿Cuál es el archivo de configuración principal de JPA?", options: ["hibernate.cfg.xml", "persistence.xml", "jpa-config.xml", "application.properties"], correct: 1 },
             { id: 49, text: "¿Qué método de EntityManager actualiza una entidad desconectada?", options: ["update()", "merge()", "refresh()", "synchronize()"], correct: 1 },
             { id: 50, text: "¿Qué anotación se utiliza para definir una relación muchos a uno?", options: ["@ManyToOne", "@OneToMany", "@MultipleToOne", "@ForeignKey"], correct: 0 },
 
             // BLOQUE 4: Arquitectura (51-60)
-            { id: 51, text: "El acceso navegacional desde un objeto al siguiente es la forma más común de acceso a datos en un sistema de bases de datos relacional. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 1 },
-            { id: 52, text: "Los ficheros XML permiten el uso de muchas librerías de conversión de la información almacenada a otros formatos como:", options: ["Hojas de cálculo.", "Texto.", "Todas son correctas.", "Pdf."], correct: 2 },
+            { id: 51, text: "El acceso navegacional desde un objeto al siguiente es la forma más común de acceso a datos en un sistema de bases de datos relacional. ¿Verdadero o falso?", options: [[...]
+            { id: 52, text: "Los ficheros XML permiten el uso de muchas librerías de conversión de la información almacenada a otros formatos como:", options: ["Hojas de cálculo.", "Texto.", "Toda[...]
             { id: 53, text: "La ventaja de usar conectores JDBC es que independiza de la base de datos que utilice. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 0 },
-            { id: 54, text: "Organizar en porciones el software permite", options: ["Ninguna es correcta.", "Reutilizar sólo la documentación de los programas.", "Aumentar la complejidad del software.", "Disminuir el proceso de ensamblaje del software."], correct: 0 },
-            { id: 55, text: "La mejor idea para guardar los datos del resultado de la instalación de un programa es utilizar una base de datos. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 1 },
-            { id: 56, text: "Con las bases de datos objeto-relacionales se amplía el número de tipos de datos disponibles para almacenar en los campos de las tablas de las bases de datos, respecto a los existentes en el modelo relacional. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 0 },
-            { id: 57, text: "La capa de persistencia de una aplicación permite almacenar el estado de los objetos que necesitan persistir en un sistema gestor de datos, pero no actualizarlo. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 1 },
-            { id: 58, text: "En las antiguas aplicaciones informáticas, antes de que surgieran las bases de datos, la información se guardaba en ficheros. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 0 },
-            { id: 59, text: "Señala la afirmación correcta.", options: ["Las claves primarias, tienen una forma representable en texto, en el modelo relacional, por norma general.", "El concepto de reusabilidad surge con el modelo relacional, y no es adaptable al mundo de la orientación a objetos.", "Sólo en el modelo relacional se necesita el concepto de clave primaria."], correct: 0 },
-            { id: 60, text: "Una forma tradicional de hacer guardar los datos es con el uso de ficheros o de bases de datos que se guardan en un dispositivo de memoria no volátil. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 0 },
+            { id: 54, text: "Organizar en porciones el software permite", options: ["Ninguna es correcta.", "Reutilizar sólo la documentación de los programas.", "Aumentar la complejidad del softwar[...]
+            { id: 55, text: "La mejor idea para guardar los datos del resultado de la instalación de un programa es utilizar una base de datos. ¿Verdadero o falso?", options: ["Verdadero", "Falso"],[...]
+            { id: 56, text: "Con las bases de datos objeto-relacionales se amplía el número de tipos de datos disponibles para almacenar en los campos de las tablas de las bases de datos, respecto a[...]
+            { id: 57, text: "La capa de persistencia de una aplicación permite almacenar el estado de los objetos que necesitan persistir en un sistema gestor de datos, pero no actualizarlo. ¿Verdad[...]
+            { id: 58, text: "En las antiguas aplicaciones informáticas, antes de que surgieran las bases de datos, la información se guardaba en ficheros. ¿Verdadero o falso?", options: ["Verdadero[...]
+            { id: 59, text: "Señala la afirmación correcta.", options: ["Las claves primarias, tienen una forma representable en texto, en el modelo relacional, por norma general.", "El concepto de [...]
+            { id: 60, text: "Una forma tradicional de hacer guardar los datos es con el uso de ficheros o de bases de datos que se guardan en un dispositivo de memoria no volátil. ¿Verdadero o falso[...]
 
             // BLOQUE 5: Miscelánea (61-70)
             { id: 61, text: "El modelo relacional trata con relaciones y conjuntos, es de naturaleza matemática. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 0 },
@@ -138,55 +138,55 @@
             { id: 63, text: "El modelo en red fue el primer modelo de bases de datos definido de manera formal. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 1 },
             { id: 64, text: "La programación orientada a objetos surgió antes que la imperativa. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 1 },
             { id: 65, text: "La filosofía de las bases de datos persigue que los datos sean independientes de las aplicaciones. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 0 },
-            { id: 66, text: "El desfase objeto-relacional se refiere a la incompatibilidad que hay entre el modelo E/R y el modelo relacional. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 1 },
-            { id: 67, text: "Como bases de Datos Objeto-Relacional podemos señalar:", options: ["DBASE de Microsoft.", "Clipper de Capcom.", "Universal Server de Informix (ahora de IBM).", "Adabas de Epyx."], correct: 2 },
+            { id: 66, text: "El desfase objeto-relacional se refiere a la incompatibilidad que hay entre el modelo E/R y el modelo relacional. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], c[...]
+            { id: 67, text: "Como bases de Datos Objeto-Relacional podemos señalar:", options: ["DBASE de Microsoft.", "Clipper de Capcom.", "Universal Server de Informix (ahora de IBM).", "Adabas de[...]
             { id: 68, text: "Un JavaBean es un componente software no reutilizable basado en la especificación JavaBean de Sun. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 1 },
             { id: 69, text: "Un evento supone una forma de notificación entre objeto fuente y objeto(s) receptor(es). ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 0 },
             { id: 70, text: "Una base de datos XML nativa puede trabajar con XQL. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 0 },
 
             // BLOQUE 6: Flujos y JDBC (71-78)
-            { id: 71, text: "¿Cuál de las siguientes afirmaciones sobre los flujos de bytes (Byte Streams) es correcta?", options: ["Solo se utilizan para leer y escribir ficheros de texto.", "Utilizan las clases Reader y Writer.", "Permiten leer y escribir datos binarios de 8 bits.", "Son más eficientes que los flujos de caracteres para procesar texto internacional."], correct: 2 },
-            { id: 72, text: "¿Cuál de las siguientes clases de java.io se utiliza para leer líneas de texto de forma eficiente desde un flujo de caracteres?", options: ["FileReader", "BufferedReader", "InputStreamReader", "StringReader"], correct: 1 },
-            { id: 73, text: "En el contexto de la serialización en Java, ¿qué interfaz debe implementar una clase para que sus objetos puedan ser guardados en un fichero?", options: ["java.io.Externalizable", "java.io.Serializable", "java.io.Persistent", "java.io.DataOutput"], correct: 1 },
-            { id: 74, text: "¿Qué método de la clase java.io.File permite obtener la ruta absoluta de un fichero o directorio?", options: ["getPath()", "getAbsolutePath()", "getCanonicalPath()", "getRoot()"], correct: 1 },
-            { id: 75, text: "En la unidad 'Manejo de ficheros' se indica que las clases de Java que se utilizan para gestionar flujos de datos (streams) se dividen principalmente en dos tipos: ¿Cuáles son?", options: ["Clases de entrada y clases de salida.", "Clases de texto y clases binarias.", "Clases de bytes y clases de caracteres.", "Clases secuenciales y clases aleatorias."], correct: 2 },
-            { id: 76, text: "¿Cuál de las siguientes clases se utiliza para escribir flujos de caracteres en archivos de texto, permitiendo especificar si se desea añadir datos al final del archivo existente?", options: ["FileOutputStream", "FileWriter", "PrintWriter", "BufferedWriter"], correct: 1 },
+            { id: 71, text: "¿Cuál de las siguientes afirmaciones sobre los flujos de bytes (Byte Streams) es correcta?", options: ["Solo se utilizan para leer y escribir ficheros de texto.", "Utili[...]
+            { id: 72, text: "¿Cuál de las siguientes clases de java.io se utiliza para leer líneas de texto de forma eficiente desde un flujo de caracteres?", options: ["FileReader", "BufferedReade[...]
+            { id: 73, text: "En el contexto de la serialización en Java, ¿qué interfaz debe implementar una clase para que sus objetos puedan ser guardados en un fichero?", options: ["java.io.Exter[...]
+            { id: 74, text: "¿Qué método de la clase java.io.File permite obtener la ruta absoluta de un fichero o directorio?", options: ["getPath()", "getAbsolutePath()", "getCanonicalPath()", "g[...]
+            { id: 75, text: "En la unidad 'Manejo de ficheros' se indica que las clases de Java que se utilizan para gestionar flujos de datos (streams) se dividen principalmente en dos tipos: ¿Cuál[...]
+            { id: 76, text: "¿Cuál de las siguientes clases se utiliza para escribir flujos de caracteres en archivos de texto, permitiendo especificar si se desea añadir datos al final del archivo[...]
             { id: 77, text: "El objeto de la clase java.io.File permite representar tanto un archivo como un directorio. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 0 },
-            { id: 78, text: "Para leer datos de un fichero binario de forma secuencial, se utiliza frecuentemente la clase:", options: ["FileReader", "FileInputStream", "BufferedReader", "StringReader"], correct: 1 },
+            { id: 78, text: "Para leer datos de un fichero binario de forma secuencial, se utiliza frecuentemente la clase:", options: ["FileReader", "FileInputStream", "BufferedReader", "StringReader[...]
 
             // BLOQUE 7: Métodos File y Streams II (79-86)
-            { id: 79, text: "La clase BufferedReader permite agrupar caracteres del flujo de entrada en un buffer para que su lectura sea más rápida. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 0 },
-            { id: 80, text: "Señala cuál de los siguientes es un tipo de stream en función de la dirección de movimiento de los datos:", options: ["Caracteres.", "Salida.", "Bytes."], correct: 1 },
-            { id: 81, text: "Señala cuál de los siguientes métodos de la clase File permite comprobar si se tiene permiso para leer el archivo referenciado:", options: ["canRead().", "canWrite().", "isFile().", "isDirectory()."], correct: 0 },
-            { id: 82, text: "Señala cuál de los siguientes métodos de la clase File permite comprobar si se tiene permiso para escribir en el archivo referenciado:", options: ["canRead().", "canWrite().", "isFile().", "isDirectory()."], correct: 1 },
-            { id: 83, text: "Señala cuál de los siguientes métodos de la clase File permite obtener la ruta relativa de un archivo o directorio:", options: ["getPath().", "getAbsolutePath().", "isFile().", "isDirectory()."], correct: 0 },
-            { id: 84, text: "Señala cuál de los siguientes métodos de la clase File permite comprobar si la ruta referenciada es un directorio:", options: ["canRead().", "canWrite().", "isFile().", "isDirectory()."], correct: 3 },
-            { id: 85, text: "¿Cuál de las siguientes afirmaciones sobre los flujos de caracteres (Character Streams) es correcta?", options: ["Se basan en las clases Reader y Writer.", "Tratan los datos como secuencias de bytes de 8 bits.", "Son menos eficientes que los Byte Streams para procesar texto.", "Solo sirven para archivos binarios."], correct: 0 },
-            { id: 86, text: "Señala cuál de los siguientes métodos de la clase BufferedReader permite leer una línea de texto:", options: ["read().", "readLine().", "skip().", "mark()."], correct: 1 },
+            { id: 79, text: "La clase BufferedReader permite agrupar caracteres del flujo de entrada en un buffer para que su lectura sea más rápida. ¿Verdadero o falso?", options: ["Verdadero", "F[...]
+            { id: 80, text: "Señala cuál de los siguientes es un tipo de stream en función de la dirección de movimiento de los datos:", options: ["Caracteres.", "Salida.", "Bytes."], correct: 1 }[...]
+            { id: 81, text: "Señala cuál de los siguientes métodos de la clase File permite comprobar si se tiene permiso para leer el archivo referenciado:", options: ["canRead().", "canWrite().",[...]
+            { id: 82, text: "Señala cuál de los siguientes métodos de la clase File permite comprobar si se tiene permiso para escribir en el archivo referenciado:", options: ["canRead().", "canWri[...]
+            { id: 83, text: "Señala cuál de los siguientes métodos de la clase File permite obtener la ruta relativa de un archivo o directorio:", options: ["getPath().", "getAbsolutePath().", "isF[...]
+            { id: 84, text: "Señala cuál de los siguientes métodos de la clase File permite comprobar si la ruta referenciada es un directorio:", options: ["canRead().", "canWrite().", "isFile().",[...]
+            { id: 85, text: "¿Cuál de las siguientes afirmaciones sobre los flujos de caracteres (Character Streams) es correcta?", options: ["Se basan en las clases Reader y Writer.", "Tratan los d[...]
+            { id: 86, text: "Señala cuál de los siguientes métodos de la clase BufferedReader permite leer una línea de texto:", options: ["read().", "readLine().", "skip().", "mark()."], correct:[...]
 
             // BLOQUE 8: Serialización y Métodos File III (87-105)
             { id: 87, text: "Señala cuál de los siguientes métodos de la clase BufferedReader permite cerrar el flujo:", options: ["read().", "readLine().", "skip().", "close()."], correct: 3 },
             { id: 88, text: "La interfaz java.io.Serializable es una interfaz de marcado porque no define ningún método. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 0 },
-            { id: 89, text: "¿Qué clase se utiliza para escribir objetos en un flujo de salida (serialización)?", options: ["ObjectInputStream", "ObjectOutputStream", "DataOutputStream", "FileOutputStream"], correct: 1 },
-            { id: 90, text: "¿Qué palabra clave se utiliza en Java para indicar que un atributo de una clase no debe ser serializado?", options: ["static", "transient", "volatile", "final"], correct: 1 },
-            { id: 91, text: "¿Qué método de la clase ObjectInputStream se utiliza para leer un objeto desde un flujo?", options: ["read().", "readObject().", "getObject().", "inputObject()."], correct: 1 },
+            { id: 89, text: "¿Qué clase se utiliza para escribir objetos en un flujo de salida (serialización)?", options: ["ObjectInputStream", "ObjectOutputStream", "DataOutputStream", "FileOutpu[...]
+            { id: 90, text: "¿Qué palabra clave se utiliza en Java para indicar que un atributo de una clase no debe ser serializado?", options: ["static", "transient", "volatile", "final"], correct[...]
+            { id: 91, text: "¿Qué método de la clase ObjectInputStream se utiliza para leer un objeto desde un flujo?", options: ["read().", "readObject().", "getObject().", "inputObject()."], corr[...]
             { id: 92, text: "Un flujo de datos de tipo 'Stream' es una secuencia unidireccional de datos. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 0 },
-            { id: 93, text: "¿Cuál es la superclase de todas las clases que representan flujos de entrada de bytes?", options: ["InputStream", "Reader", "FileInputStream", "ObjectInputStream"], correct: 0 },
-            { id: 94, text: "¿Cuál es la superclase de todas las clases que representan flujos de salida de caracteres?", options: ["OutputStream", "Writer", "FileWriter", "PrintWriter"], correct: 1 },
-            { id: 95, text: "Señala cuál de los siguientes métodos de la clase File permite crear el directorio referenciado:", options: ["mkdir().", "createNewFile().", "renameTo().", "delete()."], correct: 0 },
-            { id: 96, text: "Señala cuál de los siguientes métodos de la clase File permite comprobar si el archivo o directorio referenciado existe físicamente:", options: ["exists().", "isFile().", "isDirectory().", "canRead()."], correct: 0 },
-            { id: 97, text: "Señala cuál de los siguientes métodos de la clase File permite obtener el nombre del archivo o directorio referenciado:", options: ["getName().", "getPath().", "getParent().", "getAbsolutePath()."], correct: 0 },
-            { id: 98, text: "Señala cuál de los siguientes métodos de la clase File devuelve un array de strings con los nombres de los archivos y directorios contenidos en un directorio:", options: ["list().", "listFiles().", "getNames().", "contents()."], correct: 0 },
-            { id: 99, text: "Señala cuál de los siguientes métodos de la clase File devuelve un array de objetos File con los archivos y directorios contenidos en un directorio:", options: ["list().", "listFiles().", "getFiles().", "getContents()."], correct: 1 },
-            { id: 100, text: "Señala cuál de los siguientes métodos de la clase File permite comprobar si el elemento referenciado es un archivo (fichero):", options: ["isFile().", "isDirectory().", "exists().", "canRead()."], correct: 0 },
-            { id: 101, text: "Señala cuál de los siguientes métodos de la clase File devuelve el tamaño en bytes del archivo referenciado:", options: ["length().", "size().", "getSize().", "capacity()."], correct: 0 },
-            { id: 102, text: "Señala cuál de los siguientes métodos de la clase File devuelve la fecha de la última modificación del archivo referenciado:", options: ["lastModified().", "getLastDate().", "getModifiedTime().", "updatedAt()."], correct: 0 },
-            { id: 103, text: "Señala cuál de los siguientes métodos de la clase File permite crear un nuevo archivo vacío si este no existe:", options: ["createNewFile().", "mkdir().", "makeFile().", "initFile()."], correct: 0 },
-            { id: 104, text: "Señala cuál de los siguientes métodos de la clase File permite borrar el archivo o directorio referenciado:", options: ["delete().", "remove().", "clear().", "erase()."], correct: 0 },
-            { id: 105, text: "Señala cuál de los siguientes métodos de la clase File permite renombrar el archivo referenciado al nombre indicado por el objeto File pasado como parámetro:", options: ["renameTo(File dest).", "changeName(String name).", "setName(String name).", "move(File dest)."], correct: 0 },
+            { id: 93, text: "¿Cuál es la superclase de todas las clases que representan flujos de entrada de bytes?", options: ["InputStream", "Reader", "FileInputStream", "ObjectInputStream"], corr[...]
+            { id: 94, text: "¿Cuál es la superclase de todas las clases que representan flujos de salida de caracteres?", options: ["OutputStream", "Writer", "FileWriter", "PrintWriter"], correct: 1[...]
+            { id: 95, text: "Señala cuál de los siguientes métodos de la clase File permite crear el directorio referenciado:", options: ["mkdir().", "createNewFile().", "renameTo().", "delete()."][...]
+            { id: 96, text: "Señala cuál de los siguientes métodos de la clase File permite comprobar si el archivo o directorio referenciado existe físicamente:", options: ["exists().", "isFile()[...]
+            { id: 97, text: "Señala cuál de los siguientes métodos de la clase File permite obtener el nombre del archivo o directorio referenciado:", options: ["getName().", "getPath().", "getPare[...]
+            { id: 98, text: "Señala cuál de los siguientes métodos de la clase File devuelve un array de strings con los nombres de los archivos y directorios contenidos en un directorio:", options[...]
+            { id: 99, text: "Señala cuál de los siguientes métodos de la clase File devuelve un array de objetos File con los archivos y directorios contenidos en un directorio:", options: ["list()[...]
+            { id: 100, text: "Señala cuál de los siguientes métodos de la clase File permite comprobar si el elemento referenciado es un archivo (fichero):", options: ["isFile().", "isDirectory()."[...]
+            { id: 101, text: "Señala cuál de los siguientes métodos de la clase File devuelve el tamaño en bytes del archivo referenciado:", options: ["length().", "size().", "getSize().", "capaci[...]
+            { id: 102, text: "Señala cuál de los siguientes métodos de la clase File devuelve la fecha de la última modificación del archivo referenciado:", options: ["lastModified().", "getLastD[...]
+            { id: 103, text: "Señala cuál de los siguientes métodos de la clase File permite crear un nuevo archivo vacío si este no existe:", options: ["createNewFile().", "mkdir().", "makeFile()[...]
+            { id: 104, text: "Señala cuál de los siguientes métodos de la clase File permite borrar el archivo o directorio referenciado:", options: ["delete().", "remove().", "clear().", "erase().[...]
+            { id: 105, text: "Señala cuál de los siguientes métodos de la clase File permite renombrar el archivo referenciado al nombre indicado por el objeto File pasado como parámetro:", option[...]
 
             // BLOQUE 9: Incorporación actual (106)
-            { id: 106, text: "Señala cuál de las siguientes excepciones puede ser lanzada al intentar crear un flujo de entrada sobre un archivo que no existe físicamente:", options: ["FileNotFoundException.", "IOException.", "EOFException.", "SecurityException."], correct: 0 }
+            { id: 106, text: "Señala cuál de las siguientes excepciones puede ser lanzada al intentar crear un flujo de entrada sobre un archivo que no existe físicamente:", options: ["FileNotFound[...]
         ];
 
         const QUESTIONS_PER_PAGE = 10;
@@ -195,10 +195,12 @@
 
         function init() {
             document.getElementById('total-info').innerText = `${allQuestions.length} preguntas cargadas`;
-            renderPage();
+            renderPage(); // por defecto no hace scroll
         }
 
-        function renderPage() {
+        // Ahora renderPage acepta un parámetro opcional scrollToTop (false por defecto).
+        // Solo haremos scroll al cambiar de página o al reiniciar el test.
+        function renderPage(scrollToTop = false) {
             const container = document.getElementById('quiz-container');
             container.innerHTML = '';
             
@@ -235,7 +237,7 @@
                     if (state === true) {
                         feedbackHTML = `<div class="mt-4 p-3 rounded-lg correct-answer border border-green-500"><i class="fas fa-check-circle mr-2"></i>¡Correcto!</div>`;
                     } else {
-                        feedbackHTML = `<div class="mt-4 p-3 rounded-lg incorrect-answer border border-red-500"><i class="fas fa-times-circle mr-2"></i>Incorrecto. Respuesta correcta: <strong>${q.options[q.correct]}</strong></div>`;
+                        feedbackHTML = `<div class="mt-4 p-3 rounded-lg incorrect-answer border border-red-500"><i class="fas fa-times-circle mr-2"></i>Incorrecto. Respuesta correcta: <strong>${q.opti[...]
                     }
                 }
 
@@ -246,7 +248,7 @@
                     <div class="options-container ${isAnswered ? 'validated' : ''}">
                         ${optionsHTML}
                     </div>
-                    <button onclick="validateQuestion(${globalIndex})" style="display:${buttonStyle}" class="mt-4 bg-indigo-600 text-white font-semibold py-2 px-6 rounded hover:bg-indigo-700 transition">
+                    <button onclick="validateQuestion(${globalIndex})" style="display:${buttonStyle}" class="mt-4 bg-indigo-600 text-white font-semibold py-2 px-6 rounded hover:bg-indigo-700 transitio[...]
                         Validar Respuesta
                     </button>
                     <div id="feedback-${globalIndex}">${feedbackHTML}</div>
@@ -255,7 +257,11 @@
             });
 
             updateControls();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Solo desplazarse al inicio si se pidió explícitamente (p. ej. al cambiar de página)
+            if (scrollToTop) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
         }
 
         function validateQuestion(idx) {
@@ -265,7 +271,7 @@
 
             if (selected === null) return;
             answersState[idx] = (selected === allQuestions[idx].correct);
-            renderPage();
+            renderPage(); // no enviamos scrollToTop -> permanecerá en la posición actual
         }
 
         function updateControls() {
@@ -280,7 +286,7 @@
 
         function changePage(dir) {
             currentPage += dir;
-            renderPage();
+            renderPage(true); // al cambiar de página sí hacemos scroll al inicio
         }
 
         function finishQuiz() {
@@ -310,7 +316,7 @@
             document.getElementById('result-container').classList.add('hidden');
             document.getElementById('quiz-container').style.display = 'block';
             document.getElementById('navigation-controls').style.display = 'flex';
-            renderPage();
+            renderPage(true); // al reiniciar sí volvemos al inicio
         }
 
         init();
