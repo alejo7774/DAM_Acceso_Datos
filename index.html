@@ -26,7 +26,7 @@
         <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
             <div>
                 <h1 class="text-xl font-bold"><i class="fas fa-graduation-cap mr-2"></i>Modo Estudio</h1>
-                <p id="total-info" class="text-xs text-blue-200">Preguntas cargadas</p>
+                <p id="total-info" class="text-xs text-blue-200">Cargando preguntas...</p>
             </div>
             <div class="text-right">
                 <span id="progress-indicator" class="bg-blue-800 px-3 py-1 rounded-full text-sm font-mono">Página 1</span>
@@ -63,12 +63,12 @@
     </main>
 
     <script>
-        // Limpiando y unificando el array de preguntas para evitar duplicados del diff
+        // LISTA COMPLETA DE PREGUNTAS (Saneada: Eliminados duplicados cortados)
         const allQuestions = [
-            // BLOQUE 1: Persistencia (1-15)
+            // BLOQUE 1: Persistencia
             { id: 1, text: "¿A qué se refiere el «desfase» o impedancia objeto-relacional del que habla el tema?", options: ["Al conjunto de dificultades técnicas que surgen al querer persistir objetos en una base de datos relacional.", "A la diferencia de velocidad entre la memoria RAM y el disco duro.", "Al tiempo que tarda en guardarse un objeto en la base de datos.", "A la incompatibilidad entre distintos gestores de bases de datos."], correct: 0 },
             { id: 2, text: "¿Cómo se define de forma sencilla una tabla o relación en una base de datos relacional, según la unidad?", options: ["Como una lista desordenada de registros sin estructura.", "Como un conjunto de filas (tuplas) y columnas (atributos) donde se almacena la información.", "Como un fichero de texto plano separado por comas.", "Como un objeto Java serializado."], correct: 1 },
-            { id: 3, text: "¿Cuál de las siguientes afirmaciones describe mejor unos datos persistentes, según la unidad?", options: ["Son datos que se pierden cada vez que se cierra el programa.", "Son datos que sobreviven a la ejecución del proceso que los creó.", "Son variables estáticas en memoria.", "Son datos temporales de la caché del procesador."], correct: 1 },
+            { id: 3, text: "¿Cuál de las siguientes afirmaciones describe mejor unos datos persistentes, según la unidad?", options: ["Son datos que se pierden cada vez que se cierra el programa, por lo que no se guardan.", "Son datos que sobreviven a la ejecución del proceso que los creó.", "Son variables estáticas en memoria.", "Son datos temporales de la caché del procesador."], correct: 1 },
             { id: 4, text: "¿Cuál es el objetivo de utilizar un framework de mapeo objeto-relacional (ORM), según la unidad?", options: ["Encargarse de convertir de forma transparente entre objetos y tablas relacionales.", "Diseñar la interfaz gráfica de la aplicación.", "Optimizar el sistema operativo del servidor.", "Crear copias de seguridad automáticas."], correct: 0 },
             { id: 5, text: "¿Qué característica se destaca en la unidad sobre los ficheros XML usados para almacenar datos?", options: ["Facilitan el intercambio de información entre sistemas y plataformas heterogéneas.", "Son binarios y solo legibles por Java.", "Ocupan menos espacio que cualquier otro formato.", "No permiten estructurar la información jerárquicamente."], correct: 0 },
             { id: 6, text: "¿Qué se destaca como una aportación de las bases de datos objeto-relacionales frente al modelo relacional clásico?", options: ["La posibilidad de definir tipos de datos complejos y objetos dentro de la base de datos.", "La eliminación del uso de SQL.", "El uso exclusivo de ficheros planos.", "La incompatibilidad con lenguajes orientados a objetos."], correct: 0 },
@@ -82,7 +82,7 @@
             { id: 14, text: "Según el material, ¿dónde se almacenan habitualmente los datos persistentes de una aplicación?", options: ["En la impresora.", "En dispositivos de almacenamiento secundario (discos duros, SSD, cintas, etc.).", "En la memoria caché L1.", "En la tarjeta gráfica."], correct: 1 },
             { id: 15, text: "Según el material, ¿qué tipo de sistema de almacenamiento de información es probablemente el más extendido en la actualidad en aplicaciones empresariales?", options: ["Sistema relacional (SGBDR).", "Ficheros planos sin estructura.", "XML nativo puro.", "Tarjetas perforadas."], correct: 0 },
 
-            // BLOQUE 2: Ficheros (16-30)
+            // BLOQUE 2: Ficheros
             { id: 16, text: "¿Cuál es la diferencia clave entre el acceso secuencial y el acceso aleatorio a un fichero, según se explica en el tema?", options: ["El acceso aleatorio obliga a cargar todo en memoria, el secuencial no.", "El secuencial lee los datos en orden, uno tras otro; el aleatorio permite situarse en cualquier posición directamente.", "No hay diferencia, son sinónimos.", "El acceso secuencial es solo para escritura y el aleatorio para lectura."], correct: 1 },
             { id: 17, text: "¿Por qué se denominan «datos persistentes» a los que se almacenan en ficheros, según se explica en la introducción del tema?", options: ["Porque se borran automáticamente al apagar el equipo.", "Porque permanecen almacenados después de que finaliza la ejecución del programa.", "Porque son difíciles de borrar.", "Porque ocupan memoria persistente en la RAM."], correct: 1 },
             { id: 18, text: "¿Qué permiten comprobar métodos como isFile() e isDirectory() de la clase File?", options: ["Si la ruta representada por el objeto corresponde a un fichero estándar o a un directorio (carpeta).", "Si el archivo tiene virus.", "Si el archivo es de texto o binario.", "Si el disco duro está lleno."], correct: 0 },
@@ -99,7 +99,7 @@
             { id: 29, text: "Según el apartado comparativo java.io vs java.nio, ¿en qué situación resulta especialmente adecuado java.nio?", options: ["Cuando se necesitan manejar muchos canales (conexiones) simultáneamente con E/S no bloqueante.", "Para pequeños scripts simples.", "Cuando no importa el rendimiento.", "Para leer un solo fichero de texto pequeño."], correct: 0 },
             { id: 30, text: "Sobre la interfaz java.nio.file.Path, ¿cuál de las siguientes afirmaciones es correcta según el tema?", options: ["Solo puede representar directorios existentes.", "Es la representación moderna de una ruta en el sistema de ficheros, sustituyendo conceptualmente a File en muchas operaciones.", "Es una clase obsoleta.", "No tiene métodos para resolver rutas."], correct: 1 },
 
-            // BLOQUE 3: JPA (31-50)
+            // BLOQUE 3: JPA
             { id: 31, text: "¿Qué significa JPA?", options: ["Java Persistence API", "Java Programming Application", "Java Protocol Architecture", "Java Persistent Annotation"], correct: 0 },
             { id: 32, text: "¿Cuál es el rol principal de Hibernate en una aplicación Java?", options: ["Gestionar la interfaz gráfica de usuario", "Implementar JPA y facilitar el mapeo objeto-relacional", "Servir como servidor web", "Compilar el código Java"], correct: 1 },
             { id: 33, text: "¿Qué anotación se utiliza para marcar una clase como entidad JPA?", options: ["@Table", "@Entity", "@Persistent", "@Model"], correct: 1 },
@@ -121,7 +121,7 @@
             { id: 49, text: "¿Qué método de EntityManager actualiza una entidad desconectada?", options: ["update()", "merge()", "refresh()", "synchronize()"], correct: 1 },
             { id: 50, text: "¿Qué anotación se utiliza para definir una relación muchos a uno?", options: ["@ManyToOne", "@OneToMany", "@MultipleToOne", "@ForeignKey"], correct: 0 },
 
-            // BLOQUE 4: Arquitectura (51-60)
+            // BLOQUE 4: Arquitectura
             { id: 51, text: "El acceso navegacional desde un objeto al siguiente es la forma más común de acceso a datos en un sistema de bases de datos relacional. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 1 },
             { id: 52, text: "Los ficheros XML permiten el uso de muchas librerías de conversión de la información almacenada a otros formatos como:", options: ["Hojas de cálculo.", "Texto.", "Todas las anteriores."], correct: 2 },
             { id: 53, text: "La ventaja de usar conectores JDBC es que independiza de la base de datos que utilice. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 0 },
@@ -133,7 +133,7 @@
             { id: 59, text: "Señala la afirmación correcta.", options: ["Las claves primarias, tienen una forma representable en texto, en el modelo relacional, por norma general.", "El concepto de identidad de los objetos es igual que el de clave primaria."], correct: 0 },
             { id: 60, text: "Una forma tradicional de hacer guardar los datos es con el uso de ficheros o de bases de datos que se guardan en un dispositivo de memoria no volátil. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 0 },
 
-            // BLOQUE 5: Miscelánea (61-70)
+            // BLOQUE 5: Miscelánea
             { id: 61, text: "El modelo relacional trata con relaciones y conjuntos, es de naturaleza matemática. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 0 },
             { id: 62, text: "Las bases de datos XML nativas permiten trabajar con FQL. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 1 },
             { id: 63, text: "El modelo en red fue el primer modelo de bases de datos definido de manera formal. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 1 },
@@ -145,7 +145,7 @@
             { id: 69, text: "Un evento supone una forma de notificación entre objeto fuente y objeto(s) receptor(es). ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 0 },
             { id: 70, text: "Una base de datos XML nativa puede trabajar con XQL. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 0 },
 
-            // BLOQUE 6: Flujos y JDBC (71-78)
+            // BLOQUE 6: Flujos y JDBC
             { id: 71, text: "¿Cuál de las siguientes afirmaciones sobre los flujos de bytes (Byte Streams) es correcta?", options: ["Solo se utilizan para leer y escribir ficheros de texto.", "Utilizan clases que heredan de InputStream y OutputStream."], correct: 1 },
             { id: 72, text: "¿Cuál de las siguientes clases de java.io se utiliza para leer líneas de texto de forma eficiente desde un flujo de caracteres?", options: ["FileReader", "BufferedReader", "InputStreamReader"], correct: 1 },
             { id: 73, text: "En el contexto de la serialización en Java, ¿qué interfaz debe implementar una clase para que sus objetos puedan ser guardados en un fichero?", options: ["java.io.Externalizable", "java.io.Serializable", "Ambas son válidas según el caso."], correct: 2 },
@@ -155,7 +155,7 @@
             { id: 77, text: "El objeto de la clase java.io.File permite representar tanto un archivo como un directorio. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 0 },
             { id: 78, text: "Para leer datos de un fichero binario de forma secuencial, se utiliza frecuentemente la clase:", options: ["FileReader", "FileInputStream", "BufferedReader", "StringReader"], correct: 1 },
 
-            // BLOQUE 7: Métodos File y Streams II (79-86)
+            // BLOQUE 7: Métodos File y Streams II
             { id: 79, text: "La clase BufferedReader permite agrupar caracteres del flujo de entrada en un buffer para que su lectura sea más rápida. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 0 },
             { id: 80, text: "Señala cuál de los siguientes es un tipo de stream en función de la dirección de movimiento de los datos:", options: ["Caracteres.", "Salida.", "Bytes."], correct: 1 },
             { id: 81, text: "Señala cuál de los siguientes métodos de la clase File permite comprobar si se tiene permiso para leer el archivo referenciado:", options: ["canRead().", "canWrite().", "isFile()."], correct: 0 },
@@ -165,7 +165,7 @@
             { id: 85, text: "¿Cuál de las siguientes afirmaciones sobre los flujos de caracteres (Character Streams) es correcta?", options: ["Se basan en las clases Reader y Writer.", "Tratan los datos byte a byte.", "No soportan Unicode."], correct: 0 },
             { id: 86, text: "Señala cuál de los siguientes métodos de la clase BufferedReader permite leer una línea de texto:", options: ["read().", "readLine().", "skip().", "mark()."], correct: 1 },
 
-            // BLOQUE 8: Serialización y Métodos File III (87-105)
+            // BLOQUE 8: Serialización y Métodos File III
             { id: 87, text: "Señala cuál de los siguientes métodos de la clase BufferedReader permite cerrar el flujo:", options: ["read().", "readLine().", "skip().", "close()."], correct: 3 },
             { id: 88, text: "La interfaz java.io.Serializable es una interfaz de marcado porque no define ningún método. ¿Verdadero o falso?", options: ["Verdadero", "Falso"], correct: 0 },
             { id: 89, text: "¿Qué clase se utiliza para escribir objetos en un flujo de salida (serialización)?", options: ["ObjectInputStream", "ObjectOutputStream", "DataOutputStream", "FileOutputStream"], correct: 1 },
@@ -186,7 +186,7 @@
             { id: 104, text: "Señala cuál de los siguientes métodos de la clase File permite borrar el archivo o directorio referenciado:", options: ["delete().", "remove().", "clear().", "erase()."], correct: 0 },
             { id: 105, text: "Señala cuál de los siguientes métodos de la clase File permite renombrar el archivo referenciado al nombre indicado por el objeto File pasado como parámetro:", options: ["renameTo()", "moveTo()", "setName()"], correct: 0 },
 
-            // BLOQUE 9: Incorporación actual (106)
+            // BLOQUE 9: Incorporación actual
             { id: 106, text: "Señala cuál de las siguientes excepciones puede ser lanzada al intentar crear un flujo de entrada sobre un archivo que no existe físicamente:", options: ["FileNotFoundException", "IOException", "NullPointerException"], correct: 0 }
         ];
 
@@ -219,7 +219,7 @@
             }
         }
 
-        // Modificación: parámetro scrollToTop para controlar el scroll
+        // PARAMETRO scrollToTop: Si es true sube la pantalla, si es false se queda quieto
         function renderPage(scrollToTop = false) {
             const container = document.getElementById('quiz-container');
             container.innerHTML = '';
@@ -233,7 +233,7 @@
                 const state = answersState[globalIndex];
                 const isAnswered = state !== null;
 
-                // Normalizar opciones
+                // Normalizar opciones (para evitar errores si es un string o array)
                 let opts = [];
                 if (Array.isArray(q.options)) {
                     opts = q.options;
@@ -294,7 +294,7 @@
 
             updateControls();
 
-            // Solo hacemos scroll si se pide explícitamente (al cambiar de página, pero NO al validar)
+            // Lógica crítica: Solo hace scroll si se indica explícitamente
             if (scrollToTop) {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
@@ -318,7 +318,8 @@
             
             answersState[idx] = (correct !== null) ? (selected === correct) : false;
             
-            // AQUÍ ESTÁ EL CAMBIO: pasamos false para que NO haga scroll
+            // AQUÍ ESTÁ EL CAMBIO IMPORTANTE: 
+            // Pasamos 'false' para que NO haga scroll al validar
             renderPage(false); 
         }
 
@@ -328,7 +329,7 @@
             if (currentPage < 0) currentPage = 0;
             if (currentPage >= totalPages) currentPage = totalPages - 1;
             
-            // Al cambiar de página SI queremos ir al inicio
+            // Al cambiar de página pasamos 'true' para que SÍ vaya arriba
             renderPage(true); 
         }
 
@@ -352,6 +353,9 @@
                 bar.style.width = `${pct}%`;
                 bar.className = `h-4 rounded-full transition-all duration-1000 ${pass ? 'bg-green-500' : 'bg-red-500'}`;
             }, 100);
+            
+            // Scroll arriba al ver resultados
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function resetQuiz() {
