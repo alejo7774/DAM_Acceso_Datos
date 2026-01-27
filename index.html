@@ -182,7 +182,167 @@
             { id: 105, text: "Señala cuál de los siguientes métodos de la clase File permite renombrar el archivo referenciado al nombre indicado por el objeto File pasado como parámetro:", options: ["renameTo(File dest).", "changeName(String name).", "setName(String name).", "move(File dest)."], correct: 0 },
 
             // BLOQUE 9: Incorporación actual (106)
-            { id: 106, text: "Señala cuál de las siguientes excepciones puede ser lanzada al intentar crear un flujo de entrada sobre un archivo que no existe físicamente:", options: ["FileNotFoundException.", "IOException.", "EOFException.", "SecurityException."], correct: 0 }
+            { id: 106, text: "Señala cuál de las siguientes excepciones puede ser lanzada al intentar crear un flujo de entrada sobre un archivo que no existe físicamente:", options: ["FileNotFoundException.", "IOException.", "EOFException.", "SecurityException."], correct: 0 },
+            { 
+        id: 107, 
+        text: "En el manejo de ficheros binarios, ¿qué clase se utiliza para escribir tipos de datos primitivos?", 
+        options: ["a) FileOutputStream", "b) DataOutputStream", "c) ObjectOutputStream", "d) BufferedOutputStream"], 
+        correct: 1 
+    },
+    { 
+        id: 108, 
+        text: "¿Qué interfaz debe implementar una clase para poder ser serializada en Java?", 
+        options: ["a) Cloneable", "b) Serializable", "c) Comparable", "d) Iterable"], 
+        correct: 1 
+    },
+    { 
+        id: 109, 
+        text: "En XML, ¿qué es un elemento bien formado?", 
+        options: ["a) Un elemento que tiene atributos", "b) Un elemento que cumple las reglas sintácticas de XML", "c) Un elemento validado contra un DTD", "d) Un elemento con contenido de texto"], 
+        correct: 1 
+    },
+    { 
+        id: 110, 
+        text: "¿Qué biblioteca de Java se utiliza comúnmente para parsear documentos XML con DOM?", 
+        options: ["a) javax.xml.parsers", "b) java.io", "c) java.util.xml", "d) org.xml.parser"], 
+        correct: 0 
+    },
+    { 
+        id: 111, 
+        text: "En JSON, ¿cuál es la estructura correcta para representar un array?", 
+        options: ["a) { \"array\": \"valor1, valor2\" }", "b) [ \"valor1\", \"valor2\" ]", "c) ( \"valor1\", \"valor2\" )", "d) < \"valor1\", \"valor2\" >"], 
+        correct: 1 
+    },
+    { 
+        id: 112, 
+        text: "¿Qué biblioteca de Java es popular para trabajar con JSON?", 
+        options: ["a) JAXB", "b) Gson o Jackson", "c) SAX", "d) JDBC"], 
+        correct: 1 
+    },
+    { 
+        id: 113, 
+        text: "¿Qué es JDBC?", 
+        options: ["a) Java Database Connectivity - API para conectar con bases de datos", "b) Java Development Base Code", "c) Un sistema gestor de bases de datos", "d) Una herramienta de diseño de bases de datos"], 
+        correct: 0 
+    },
+    { 
+        id: 114, 
+        text: "En JDBC, ¿qué interfaz se utiliza para ejecutar consultas SQL?", 
+        options: ["a) Connection", "b) Statement o PreparedStatement", "c) ResultSet", "d) DriverManager"], 
+        correct: 1 
+    },
+    { 
+        id: 115, 
+        text: "¿Qué ventaja ofrece PreparedStatement sobre Statement?", 
+        options: ["a) Es más lento pero más seguro", "b) Previene inyección SQL y mejora el rendimiento", "c) No requiere conexión a la base de datos", "d) Solo funciona con MySQL"], 
+        correct: 1 
+    },
+    { 
+        id: 116, 
+        text: "¿Qué es un ORM (Object-Relational Mapping)?", 
+        options: ["a) Un tipo de base de datos", "b) Una técnica para mapear objetos de programación a tablas de bases de datos", "c) Un lenguaje de consultas", "d) Un sistema operativo"], 
+        correct: 1 
+    },
+    { 
+        id: 117, 
+        text: "¿Cuál es el framework ORM más utilizado en Java?", 
+        options: ["a) Spring", "b) Hibernate", "c) Struts", "d) JSF"], 
+        correct: 1 
+    },
+    { 
+        id: 118, 
+        text: "En Hibernate, ¿qué anotación se utiliza para marcar una clase como entidad?", 
+        options: ["a) @Table", "b) @Entity", "c) @Model", "d) @Database"], 
+        correct: 1 
+    },
+    { 
+        id: 119, 
+        text: "¿Qué método se utiliza para cerrar una conexión JDBC?", 
+        options: ["a) disconnect()", "b) close()", "c) terminate()", "d) end()"], 
+        correct: 1 
+    },
+    { 
+        id: 120, 
+        text: "¿Qué es un ResultSet en JDBC?", 
+        options: ["a) Una clase para establecer conexiones", "b) Un objeto que contiene los resultados de una consulta SQL", "c) Un tipo de excepción", "d) Un driver de base de datos"], 
+        correct: 1 
+    },
+    { 
+        id: 121, 
+        text: "¿Cuál es la diferencia principal entre SAX y DOM para parsear XML?", 
+        options: ["a) SAX es más rápido y consume menos memoria que DOM", "b) DOM es más rápido que SAX", "c) SAX solo funciona con archivos pequeños", "d) No hay diferencia, son lo mismo"], 
+        correct: 0 
+    },
+
+    // PREGUNTAS DE COMPLETAR CÓDIGO / TEXTO (Imagen 21 a 30)
+    {
+        id: 122,
+        text: "Completa el siguiente código Java para leer un archivo de texto línea por línea:",
+        code: `try (BufferedReader br = new BufferedReader(new FileReader("archivo.txt"))) {\n    String linea;\n    while ((linea = br.__________()) != null) {\n        System.out.println(linea);\n    }\n}`,
+        type: "text",
+        correct: "readLine"
+    },
+    {
+        id: 123,
+        text: "¿Qué palabra clave debe añadirse para que esta clase pueda ser serializada?",
+        code: `public class Persona __________ Serializable {\n    private String nombre;\n    private int edad;\n    // constructores, getters y setters\n}`,
+        type: "text",
+        correct: "implements"
+    },
+    {
+        id: 124,
+        text: "Completa el código para establecer una conexión JDBC con MySQL:",
+        code: `String url = "jdbc:mysql://localhost:3306/mibd";\nString user = "root";\nString password = "1234";\n\nConnection conn = DriverManager.__________\n                  (url, user, password);`,
+        type: "text",
+        correct: "getConnection"
+    },
+    {
+        id: 125,
+        text: "¿Qué método se utiliza para ejecutar una consulta SELECT en JDBC?",
+        code: `Statement stmt = conn.createStatement();\nResultSet rs = stmt.__________\n                  ("SELECT * FROM usuarios");`,
+        type: "text",
+        correct: "executeQuery"
+    },
+    {
+        id: 126,
+        text: "En el siguiente código XML, ¿cuál es el elemento raíz?",
+        code: `<?xml version="1.0" encoding="UTF-8"?>\n<biblioteca>\n    <libro>\n        <titulo>Java Avanzado</titulo>\n        <autor>Juan Pérez</autor>\n    </libro>\n</biblioteca>`,
+        type: "text",
+        correct: "biblioteca"
+    },
+    {
+        id: 127,
+        text: "Completa el código para crear un objeto JSON con Gson:",
+        code: `Gson gson = new Gson();\nPersona persona = new Persona("Ana", 25);\nString json = gson.__________ (persona);`,
+        type: "text",
+        correct: "toJson"
+    },
+    {
+        id: 128,
+        text: "¿Qué anotación de Hibernate se utiliza para marcar el campo como clave primaria?",
+        code: `@Entity\npublic class Producto {\n    __________ \n    private Long id;\n    private String nombre;\n    private double precio;\n}`,
+        type: "text",
+        correct: "@Id"
+    },
+    {
+        id: 129,
+        text: "Completa el código para iterar sobre un ResultSet:",
+        code: `ResultSet rs = stmt.executeQuery("SELECT * FROM clientes");\nwhile (rs.__________()) {\n    String nombre = rs.getString("nombre");\n    System.out.println(nombre);\n}`,
+        type: "text",
+        correct: "next"
+    },
+    {
+        id: 130,
+        text: "¿Qué clase de Java se utiliza para escribir objetos en un archivo binario?",
+        type: "text",
+        correct: "ObjectOutputStream"
+    },
+    {
+        id: 131,
+        text: "Explica qué es una transacción en BD y menciona dos propiedades ACID (Ej: Atomicidad, Consistencia):",
+        type: "text",
+        correct: "transaccion" // Nota: Para esta pregunta abierta, puedes validar por palabras clave en tu lógica de JS
+    }
         ];
 
         const QUESTIONS_PER_PAGE = 10;
@@ -210,7 +370,7 @@
             }
         }
 
-        // renderPage ahora acepta el parámetro scrollToTop
+        // renderPage ahora acepta el parámetro scrollToTop y maneja tipos de texto
         function renderPage(scrollToTop = false) {
             const container = document.getElementById('quiz-container');
             container.innerHTML = '';
@@ -226,26 +386,52 @@
                 const card = document.createElement('div');
                 card.className = "bg-white p-6 rounded-xl shadow-md border border-gray-100";
                 
-                let optionsHTML = '';
-                q.options.forEach((opt, optIndex) => {
-                    const uniqueId = `q${globalIndex}_opt${optIndex}`;
-                    optionsHTML += `
+                let contentHTML = '';
+
+                // Lógica dinámica: Selección múltiple vs Caja de texto
+                if (q.type === "text") {
+                    const codeBlock = q.code ? `
+                        <div class="mb-4 bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto shadow-inner">
+                            <pre class="text-sm font-mono"><code>${q.code}</code></pre>
+                        </div>` : '';
+
+                    contentHTML = `
+                        ${codeBlock}
                         <div class="mb-2">
-                            <input type="radio" name="q${globalIndex}" id="${uniqueId}" value="${optIndex}" class="hidden peer" ${isAnswered ? 'disabled' : ''}>
-                            <label for="${uniqueId}" class="option-label block w-full p-3 border border-gray-200 rounded-lg text-gray-700 peer-checked:border-blue-500 peer-checked:text-blue-700">
-                                <span class="font-bold mr-2">${String.fromCharCode(65 + optIndex)}:</span> ${opt}
-                            </label>
+                            <input type="text" id="input-${globalIndex}" 
+                                class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition-all" 
+                                placeholder="Escribe la respuesta técnica aquí..."
+                                ${isAnswered ? 'disabled' : ''} 
+                                value="${isAnswered ? (state ? q.correct : (q.userAnswer || '')) : ''}">
                         </div>
                     `;
-                });
+                } else {
+                    // Lógica original de botones radio
+                    let optionsHTML = '';
+                    q.options.forEach((opt, optIndex) => {
+                        const uniqueId = `q${globalIndex}_opt${optIndex}`;
+                        optionsHTML += `
+                            <div class="mb-2">
+                                <input type="radio" name="q${globalIndex}" id="${uniqueId}" value="${optIndex}" class="hidden peer" ${isAnswered ? 'disabled' : ''}>
+                                <label for="${uniqueId}" class="option-label block w-full p-3 border border-gray-200 rounded-lg text-gray-700 peer-checked:border-blue-500 peer-checked:text-blue-700">
+                                    <span class="font-bold mr-2">${String.fromCharCode(65 + optIndex)}:</span> ${opt}
+                                </label>
+                            </div>
+                        `;
+                    });
+                    contentHTML = optionsHTML;
+                }
 
                 let feedbackHTML = '';
                 let btnStyle = isAnswered ? 'none' : 'block';
+                
                 if (isAnswered) {
                     if (state === true) {
-                        feedbackHTML = `<div class="mt-4 p-3 rounded-lg correct-answer border border-green-500"><i class="fas fa-check-circle mr-2"></i>¡Correcto!</div>`;
+                        feedbackHTML = `<div class="mt-4 p-3 rounded-lg bg-green-100 text-green-700 border border-green-500"><i class="fas fa-check-circle mr-2"></i>¡Correcto!</div>`;
                     } else {
-                        feedbackHTML = `<div class="mt-4 p-3 rounded-lg incorrect-answer border border-red-500"><i class="fas fa-times-circle mr-2"></i>Incorrecto. La respuesta correcta era: <strong>${String.fromCharCode(65 + q.correct)}</strong></div>`;
+                        // Mostramos la respuesta correcta según el tipo
+                        const correctVal = q.type === 'text' ? q.correct : String.fromCharCode(65 + q.correct);
+                        feedbackHTML = `<div class="mt-4 p-3 rounded-lg bg-red-100 text-red-700 border border-red-500"><i class="fas fa-times-circle mr-2"></i>Incorrecto. La respuesta correcta era: <strong>${correctVal}</strong></div>`;
                     }
                 }
 
@@ -253,7 +439,7 @@
                     <div class="mb-4">
                         <h3 class="text-lg font-bold text-gray-800"><span class="text-blue-600">P${globalIndex + 1}.</span> ${q.text}</h3>
                     </div>
-                    <div class="${isAnswered ? 'validated' : ''}">${optionsHTML}</div>
+                    <div class="${isAnswered ? 'validated opacity-80' : ''}">${contentHTML}</div>
                     <button onclick="validateQuestion(${globalIndex})" style="display:${btnStyle}" class="mt-4 bg-blue-600 text-white font-semibold py-2 px-6 rounded hover:bg-blue-700 transition">
                         Validar Respuesta
                     </button>
@@ -264,28 +450,35 @@
 
             updateControls();
             
-            // Solo hace scroll si scrollToTop es true (Navegación o Reset)
             if (scrollToTop) {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         }
 
         function validateQuestion(idx) {
-            const radios = document.getElementsByName(`q${idx}`);
-            let selected = null;
-            radios.forEach(r => { if(r.checked) selected = parseInt(r.value); });
+            const q = allQuestions[idx];
+            let isCorrect = false;
 
-            if (selected === null) return;
+            if (q.type === "text") {
+                const inputElement = document.getElementById(`input-${idx}`);
+                const userVal = inputElement.value.trim();
+                q.userAnswer = userVal; // Guardamos lo que puso el usuario
+                // Comparamos ignorando mayúsculas/minúsculas
+                isCorrect = (userVal.toLowerCase() === q.correct.toLowerCase());
+            } else {
+                const radios = document.getElementsByName(`q${idx}`);
+                let selected = null;
+                radios.forEach(r => { if(r.checked) selected = parseInt(r.value); });
+                if (selected === null) return;
+                isCorrect = (selected === q.correct);
+            }
 
-            answersState[idx] = (selected === allQuestions[idx].correct);
-            
-            // Al validar NO pasamos true, por lo tanto no sube el scroll
+            answersState[idx] = isCorrect;
             renderPage(false); 
         }
 
         function changePage(dir) {
             currentPage += dir;
-            // Al cambiar de página SÍ queremos que suba
             renderPage(true);
         }
 
@@ -314,6 +507,8 @@
         function resetQuiz() {
             currentPage = 0;
             answersState.fill(null);
+            // Limpiamos también las respuestas de texto guardadas
+            allQuestions.forEach(q => { if(q.userAnswer) delete q.userAnswer; });
             document.getElementById('result-container').classList.add('hidden');
             document.getElementById('quiz-container').classList.remove('hidden');
             document.getElementById('navigation-controls').classList.remove('hidden');
